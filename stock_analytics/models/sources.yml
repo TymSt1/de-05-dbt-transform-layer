@@ -1,0 +1,61 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw data loaded from CSV files. Text types, no validation."
+    schema: raw
+    database: stock_analytics
+
+    freshness:
+      warn_after:
+        count: 24
+        period: hour
+      error_after:
+        count: 48
+        period: hour
+    loaded_at_field: loaded_at
+
+    tables:
+      - name: stock_prices
+        description: "Daily OHLCV data for 15 stocks (Jan 2023 – Dec 2024). All columns are TEXT."
+        columns:
+          - name: id
+            description: "Auto-incrementing row ID"
+          - name: date
+            description: "Trading date (TEXT, needs casting)"
+          - name: symbol
+            description: "Stock ticker symbol (e.g., AAPL, MSFT)"
+          - name: name
+            description: "Company name"
+          - name: sector
+            description: "Industry sector"
+          - name: open
+            description: "Opening price (TEXT, needs casting)"
+          - name: high
+            description: "Daily high price (TEXT, needs casting)"
+          - name: low
+            description: "Daily low price (TEXT, needs casting)"
+          - name: close
+            description: "Closing price (TEXT, needs casting)"
+          - name: volume
+            description: "Trading volume (TEXT, needs casting)"
+          - name: loaded_at
+            description: "Timestamp when the row was loaded into raw"
+
+      - name: stock_metadata
+        description: "Static metadata for 15 stocks: sector, market cap, currency."
+        columns:
+          - name: id
+            description: "Auto-incrementing row ID"
+          - name: symbol
+            description: "Stock ticker symbol"
+          - name: name
+            description: "Company name"
+          - name: sector
+            description: "Industry sector"
+          - name: market_cap_billions
+            description: "Market capitalization in billions USD (TEXT)"
+          - name: currency
+            description: "Trading currency"
+          - name: loaded_at
+            description: "Timestamp when the row was loaded into raw"

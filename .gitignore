@@ -1,0 +1,26 @@
+# Environment
+.env
+venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# dbt
+stock_analytics/target/
+stock_analytics/dbt_packages/
+stock_analytics/logs/
+stock_analytics/package-lock.yml
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# dbt (additional)
+logs/
+stock_analytics/.user.yml

@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: int_daily_returns
+    description: "Daily returns, moving averages (7/30/90-day), and volume MA for each stock."
+    columns:
+      - name: date
+        description: "Trading date"
+        tests:
+          - not_null
+      - name: symbol
+        description: "Stock ticker symbol"
+        tests:
+          - not_null
+      - name: close
+        description: "Closing price"
+        tests:
+          - not_null
+      - name: ma_7
+        description: "7-day moving average of close price"
+      - name: ma_30
+        description: "30-day moving average of close price"
+      - name: ma_90
+        description: "90-day moving average of close price"
+      - name: daily_return_pct
+        description: "Daily return as percentage. NULL for the first trading day of each stock."
+    tests:
+      - unique:
+          column_name: "date || '-' || symbol"
+
+  - name: int_price_with_metadata
+    description: "Stock prices enriched with company metadata (market cap, currency)."
+    columns:
+      - name: date
+        description: "Trading date"
+        tests:
+          - not_null
+      - name: symbol
+        description: "Stock ticker symbol"
+        tests:
+          - not_null
+      - name: market_cap_billions
+        description: "Market cap in billions USD from metadata"
+        tests:
+          - not_null
+      - name: currency
+        description: "Trading currency"
+        tests:
+          - not_null
+    tests:
+      - unique:
+          column_name: "date || '-' || symbol"

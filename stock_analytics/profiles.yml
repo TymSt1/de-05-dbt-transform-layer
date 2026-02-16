@@ -1,0 +1,12 @@
+stock_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5433
+      user: stockdb_user
+      password: stockdb_pass
+      dbname: stock_analytics
+      schema: public
+      threads: 4

@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: fct_daily_metrics
+    description: "Final daily stock metrics: returns, moving averages, volatility, volume ratios. Primary table for dashboards and analysts."
+    columns:
+      - name: date
+        description: "Trading date"
+        tests:
+          - not_null
+      - name: symbol
+        description: "Stock ticker symbol"
+        tests:
+          - not_null
+      - name: sector
+        description: "Industry sector"
+        tests:
+          - not_null
+      - name: close
+        description: "Closing price"
+        tests:
+          - not_null
+      - name: ma_7
+        description: "7-day moving average of close price"
+      - name: ma_30
+        description: "30-day moving average of close price"
+      - name: volatility_30d
+        description: "30-day rolling standard deviation of daily returns"
+      - name: volume_ratio
+        description: "Today's volume divided by 30-day average volume. >1 means above-average activity."
+      - name: daily_price_position
+        description: "Where close sits between day's low (0) and high (1)"
+    tests:
+      - unique:
+          column_name: "date || '-' || symbol"
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "close > 0"
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "volatility_30d >= 0 or volatility_30d is null"
+          config:
+            severity: warn
+
+  - name: fct_sector_summary
+    description: "Daily sector-level aggregates with best/worst performers. One row per (date, sector)."
+    columns:
+      - name: date
+        description: "Trading date"
+        tests:
+          - not_null
+      - name: sector
+        description: "Industry sector"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Technology", "Finance", "Healthcare", "Energy"]
+      - name: stock_count
+        description: "Number of stocks in sector for that day"
+        tests:
+          - not_null
+      - name: best_performer
+        description: "Ticker with highest return that day"
+      - name: worst_performer
+        description: "Ticker with lowest return that day"
+    tests:
+      - unique:
+          column_name: "date || '-' || sector"

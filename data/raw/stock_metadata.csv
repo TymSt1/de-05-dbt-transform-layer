@@ -1,0 +1,16 @@
+symbol,name,sector,market_cap_billions,currency
+AAPL,Apple Inc,Technology,1802.5,USD
+MSFT,Microsoft Corp,Technology,242.7,USD
+GOOGL,Alphabet Inc,Technology,2582.4,USD
+NVDA,NVIDIA Corp,Technology,2869.0,USD
+JPM,JPMorgan Chase,Finance,2241.9,USD
+BAC,Bank of America,Finance,1218.8,USD
+GS,Goldman Sachs,Finance,274.2,USD
+JNJ,Johnson & Johnson,Healthcare,607.2,USD
+PFE,Pfizer Inc,Healthcare,1140.7,USD
+UNH,UnitedHealth Group,Healthcare,2817.6,USD
+ABBV,AbbVie Inc,Healthcare,343.3,USD
+XOM,Exxon Mobil,Energy,1332.6,USD
+CVX,Chevron Corp,Energy,1906.8,USD
+COP,ConocoPhillips,Energy,181.5,USD
+SLB,Schlumberger,Energy,2204.0,USD
